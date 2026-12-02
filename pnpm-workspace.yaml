@@ -23,19 +23,4 @@ peerDependencyRules:
 allowBuilds:
   esbuild: true
 minimumReleaseAgeExclude:
-  - '@yieldkit/logger@0.3.0'
-  - '@effect/tsgo@0.74.1'
-  - 'vitest@5.1.2'
-  - '@types/node@26.6.11'
   - '@yieldkit/oxlint-config@0.6.1'
-  - 'effect@4.1.7'
-  - '@effect/platform-bun@4.1.7'
-  - '@effect/platform-node@4.1.7'
-  - '@effect/platform-node-shared@4.1.7'
-  - '@effect/tsgo-darwin-arm64@0.74.1'
-  - '@effect/tsgo-darwin-x64@0.74.1'
-  - '@effect/tsgo-linux-arm64@0.74.1'
-  - '@effect/tsgo-linux-arm@0.74.1'
-  - '@effect/tsgo-linux-x64@0.74.1'
-  - '@effect/tsgo-win32-arm64@0.74.1'
-  - '@effect/tsgo-win32-x64@0.74.1'
