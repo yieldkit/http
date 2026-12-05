@@ -4,7 +4,7 @@ Thanks for helping improve `@yieldkit/http`.
 
 ## Setup
 
-Use Node.js 22.19+, 24.11+ or 26+ and the pnpm version declared in `package.json` (`devEngines`). Install [Bun](https://bun.sh) too if you want `test:package` to run the Bun checks locally; CI always runs them.
+Use Node.js 24.11+ or 26+ and the pnpm version declared in `package.json` (`devEngines`). Install [Bun](https://bun.sh) too if you want `test:package` to run the Bun checks locally; CI always runs them.
 
 ```bash
 pnpm install
