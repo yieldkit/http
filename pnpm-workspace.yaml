@@ -7,7 +7,7 @@ catalog:
   '@types/node': 26.6.11
   '@yieldkit/logger': ^0.3.0
   '@yieldkit/oxlint-config': 0.6.1
-  effect: 4.1.7
+  effect: 4.2.0
   typescript: ^7.0.2
   vite: npm:@voidzero-dev/vite-plus-core@8.3.8001
   vite-plus: 1.8.0
