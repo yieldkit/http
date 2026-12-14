@@ -11,12 +11,12 @@ Every failure is an `HttpRateLimitedError` or an `HttpRequestError` (their union
 ## Install
 
 ```bash
-pnpm add @yieldkit/http effect
-pnpm add @effect/platform-node   # for @yieldkit/http/node
-pnpm add @effect/platform-bun    # for @yieldkit/http/bun
+pnpm add @yieldkit/http effect@~4.2.1
+pnpm add @effect/platform-node@~4.2.1   # for @yieldkit/http/node
+pnpm add @effect/platform-bun@~4.2.1    # for @yieldkit/http/bun
 ```
 
-`effect` 4.1.7 or a later 4.1 patch is a peer dependency. The client builds on Effect's unstable `HttpClient`, `RateLimiter` and `CircuitBreaker` modules, so a new Effect minor version needs a release of this package. The platform packages are optional peers: install the one for the entry point you import, or neither if you bring your own `HttpClient`. Runs on Node 24.11+ or 26+, and on Bun.
+`effect` 4.2.1 or a later 4.2 patch is a peer dependency. The client builds on Effect's `HttpClient`, `RateLimiter` and `CircuitBreaker` modules, which include unstable and experimental APIs. Supporting a new Effect minor version requires a release of this package. Both platform packages use the same version range and are optional peers. Install the one for the entry point you import, or bring your own `HttpClient`. Runs on Node 24.11+ or 26+, and on Bun.
 
 | Import                | Contents                                                                     |
 | --------------------- | ---------------------------------------------------------------------------- |

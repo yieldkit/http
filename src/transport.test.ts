@@ -290,13 +290,25 @@ const recordSpans = async <A, E>(
 };
 
 describe('sendRequest client span', () => {
+  it('passes an undefined template to a custom span name generator', async () => {
+    const client = makeMockHttpClient(() => Effect.succeed(new Response('ok')));
+    const spans = await recordSpans(
+      sendRequest(client, SECRET_REQUEST, 'test:span').pipe(
+        Effect.provideService(HttpClient.SpanNameGenerator, (request, { template }) =>
+          template === undefined ? `custom ${request.method}` : 'unexpected-template',
+        ),
+      ),
+    );
+    expect(spans.map((span) => span.name)).toEqual(['custom GET']);
+  });
+
   it('masks every credential query value and the fragment like the logs do', async () => {
     const client = makeMockHttpClient(() => Effect.succeed(new Response('ok')));
     const request = HttpClientRequest.get(
       'https://a.test/cb?sessionId=SESS_SECRET&x-api-key=XK_SECRET&access-token=AT_SECRET&token=T_SECRET&page=2#access_token=FRAG_SECRET',
     );
     const spans = await recordSpans(sendRequest(client, request, 'test:span'));
-    expect(spans).toHaveLength(1);
+    expect(spans.map((span) => span.name)).toEqual(['GET']);
     const attributes = Object.fromEntries(spans[0]?.attributes ?? []);
     expect(attributes).toMatchObject({
       'http.request.method': 'GET',
