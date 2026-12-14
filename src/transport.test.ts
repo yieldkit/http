@@ -295,7 +295,7 @@ describe('sendRequest client span', () => {
     const spans = await recordSpans(
       sendRequest(client, SECRET_REQUEST, 'test:span').pipe(
         Effect.provideService(HttpClient.SpanNameGenerator, (request, { template }) =>
-          template === undefined ? `custom ${request.method}` : `custom ${template}`,
+          template === undefined ? `custom ${request.method}` : 'unexpected-template',
         ),
       ),
     );
