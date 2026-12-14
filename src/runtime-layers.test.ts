@@ -3,7 +3,7 @@ import type { IncomingMessage, Server, ServerResponse } from 'node:http';
 import type { Socket } from 'node:net';
 
 import { Effect, Exit, Schedule, Schema, Stream } from 'effect';
-import { HttpClient, HttpClientRequest } from 'effect/http';
+import { Cookies, HttpClient, HttpClientRequest } from 'effect/http';
 import { createServer } from 'node:http';
 import { createServer as createNetServer } from 'node:net';
 import { gzipSync } from 'node:zlib';
@@ -346,7 +346,7 @@ const bodyHandler =
     }
 
     if (path === '/cookies') {
-      response.setHeader('set-cookie', ['a=1; Path=/', 'b=2; Path=/']);
+      response.setHeader('set-cookie', ['a=1; Path=/', 'b=2; Path=/account']);
       response.end('ok');
       return;
     }
@@ -467,12 +467,11 @@ describe.each(RUNTIME_LAYERS)('ResilientHttpLive (%s) response bodies', (_name, 
         const streamed = yield* api.withWebResponse('/cookies', (response) =>
           Effect.succeed(response.headers.getSetCookie()),
         );
-        return { buffered: Object.keys(buffered.cookies.cookies), streamed };
+        return { buffered: Cookies.toSetCookieHeaders(buffered.cookies), streamed };
       }),
     );
-    expect(exit).toStrictEqual(
-      Exit.succeed({ buffered: ['a', 'b'], streamed: ['a=1; Path=/', 'b=2; Path=/'] }),
-    );
+    const expected = ['a=1; Path=/', 'b=2; Path=/account'];
+    expect(exit).toStrictEqual(Exit.succeed({ buffered: expected, streamed: expected }));
   });
 });
 

@@ -312,7 +312,8 @@ export const sendRequest = Effect.fnUntraced(function* (
     return yield* sanitize(execute);
   }
 
-  return yield* Effect.useSpan(spanName(request), { kind: 'client' }, (span) => {
+  const name = spanName(request, { template: undefined });
+  return yield* Effect.useSpan(name, { kind: 'client' }, (span) => {
     span.attribute('http.request.method', request.method);
     addUrlAttributes(span, request, redactedNames);
     const traced = execute.pipe(
