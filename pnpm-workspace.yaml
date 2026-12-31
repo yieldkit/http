@@ -2,7 +2,7 @@ catalogMode: prefer
 
 catalog:
   '@effect/platform-bun': 4.2.1
-  '@effect/platform-node': 4.2.1
+  '@effect/platform-node': 4.2.2
   '@effect/tsgo': 0.79.0
   '@types/node': 26.6.12
   '@yieldkit/logger': ^0.4.0
